@@ -32,7 +32,9 @@ if [ "$NEW" = "$CUR" ]; then echo "same $CUR" > "$R"; exit 0; fi
 
 # manifest lines: file <sha256> <name>   (names are plain file names in this folder)
 grep '^file ' update/manifest.txt > update/files.txt
+TOTAL=$(wc -l < update/files.txt); I=0
 while read -r k sha name; do
+  I=$((I + 1)); echo "file $I $TOTAL $name" > update/progress.txt   # (v1.06.6: SUB-LAB's window shows how far it is)
   case "$name" in */*|.*|"") continue ;; esac
   if [ -f "$name" ] && [ "$(sha "$name")" = "$sha" ]; then continue; fi
   get "$BASE/$name" "update/$name" || { echo "fail could not download $name" > "$R"; break; }
@@ -41,9 +43,10 @@ done < update/files.txt
 [ -f "$R" ] && exit 1
 
 # everything arrived intact: swap the files in (the running program keeps its old copy until it quits)
+echo install > update/progress.txt
 for f in update/*; do
   n=$(basename "$f")
-  case "$n" in manifest.txt|files.txt) continue ;; esac
+  case "$n" in manifest.txt|files.txt|progress.txt) continue ;; esac
   mv -f "$f" "./$n" || { echo "fail could not replace $n" > "$R"; exit 1; }
 done
 chmod +x ./sub-lab ./fetch ./fetch-update ./launch.sh ./update.sh 2>/dev/null
