@@ -50,7 +50,12 @@ drawn for the Deck's wide 1280 x 800 screen (track list on the left, new look on
           Right Trackpad > "As Mouse"   (slide = move the arrow, press = click = A)
           Left Trackpad  > "Scroll Wheel"  (slide up / down = turn what the arrow is on)
         (The "Gamepad with Mouse Trackpad" template already has the right pad as a mouse.)
-     4. Leave everything else on the standard "Gamepad" layout.
+     4. The touch screen (pads, the PLAY keyboard, the name keyboard, menus): turn on Steam's real touch so
+        several fingers work at once (chords, two pads together):
+          Edit Layout > Action Sets > Default > the gear > Add Always-On Command > SYSTEM tab
+          > Touchscreen Native Support.
+        Without it Steam turns the screen into a mouse: one finger still works, but no chords.
+     5. Leave everything else on the standard "Gamepad" layout.
 
 
 4. Quit
