@@ -69,13 +69,13 @@ drawn for the Deck's wide 1280 x 800 screen (track list on the left, new look on
 
 
 6. Your own pictures for SUB-LAB in Steam (library tile, banner, logo, icon)
-   1. Make a folder called Artwork in SUB-LAB-data and put the pictures in it, PNG or JPG, named:
+   1. Make a folder called Artwork in SUB-LAB-data and put the pictures in it, PNG or JPG, with names that START with:
         tile  (tall library tile, 600 x 900)      wide  (wide banner, 920 x 430)
         hero  (big picture on SUB-LAB's page, 1920 x 620)
         logo  (the title over it, a PNG with a see-through background)     icon  (256 x 256)
-      You don't need all five - only the ones you give are changed.
-   2. In Desktop Mode, open the SUB-LAB folder and double-click set-artwork.sh (if Dolphin asks, choose Execute / Run).
-      A window lists what it copied.
+      ("Hero 2.png" or "tile final.jpg" are fine.) You don't need all five - only the ones you give are changed.
+   2. In SUB-LAB: yellow folder > "Steam library pictures". A window lists what it copied.
+      (Or in Desktop Mode: double-click set-artwork.sh in the SUB-LAB folder.)
    3. Double-click "Return to Gaming Mode". Still the old picture? Restart the Deck once.
 
 

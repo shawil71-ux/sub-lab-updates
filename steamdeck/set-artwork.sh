@@ -1,6 +1,6 @@
 #!/bin/bash
 # SUB-LAB: put your own Steam artwork (library tile, wide banner, hero, logo, icon) on SUB-LAB's shortcut.
-# Put the pictures (PNG or JPG) in SUB-LAB-data/Artwork with these names:
+# Put the pictures (PNG or JPG) in SUB-LAB-data/Artwork with names that START with these words ("Hero 2.png" is fine):
 #   tile   = the tall library tile (600 x 900)       wide = the wide banner (920 x 430)
 #   hero   = the big picture on SUB-LAB's page (1920 x 620)
 #   logo   = the title over the hero (transparent PNG, 16:9)     icon = the small square icon (256 x 256)
@@ -68,13 +68,15 @@ if not found:
     raise SystemExit(1)
 
 SLOTS = [("tile", "p"), ("wide", ""), ("hero", "_hero"), ("logo", "_logo"), ("icon", "_icon")]
+import re
 pics = {}
-for f in os.listdir(art):
+for f in sorted(os.listdir(art), key=lambda n: (len(n), n.lower())):   # (the name only has to START with the word: "Hero logo 2.png" = hero)
     base, ext = os.path.splitext(f)
-    if ext.lower() in (".png", ".jpg", ".jpeg") and base.lower() in dict(SLOTS): pics[base.lower()] = os.path.join(art, f)
-others = [f for f in os.listdir(art) if os.path.splitext(f)[0].lower() not in dict(SLOTS)]
+    m = re.match(r"[^a-z]*([a-z]+)", base.lower())
+    if ext.lower() in (".png", ".jpg", ".jpeg") and m and m.group(1) in dict(SLOTS) and m.group(1) not in pics: pics[m.group(1)] = os.path.join(art, f)
+others = [f for f in os.listdir(art) if os.path.join(art, f) not in pics.values()]
 if not pics:
-    say("\nNo pictures with the right names in that folder. Name them tile, wide, hero, logo, icon (.png or .jpg).")
+    say("\nNo pictures with the right names in that folder. Their names must START with tile, wide, hero, logo or icon (.png or .jpg).")
     if others: say("Found instead: " + ", ".join(sorted(others)[:8]))
     raise SystemExit(1)
 
@@ -93,7 +95,7 @@ for cfg, name, appid in found:
             shutil.move(old, os.path.join(keep, os.path.basename(old)))
         ext = ".jpg" if src.lower().endswith((".jpg", ".jpeg")) else ".png"
         shutil.copyfile(src, os.path.join(grid, stem + ext)); done += 1
-        say("  %-5s  %s" % (slot, os.path.basename(src)))
+        say("  %-5s  <- %s" % (slot, os.path.basename(src)))
 say("\nDone: %d picture%s copied." % (done, "" if done == 1 else "s"))
 say("Now double-click 'Return to Gaming Mode'. If the old picture still shows, restart the Deck once.")
 missing = [s for s, _ in SLOTS if s not in pics]
