@@ -6,7 +6,7 @@
 #   logo   = the title over the hero (transparent PNG, 16:9)     icon = the small square icon (256 x 256)
 # Then double-click this file in Desktop Mode (or run it in a terminal). Return to Gaming Mode to see them.
 # It only copies into Steam's own artwork folder (userdata/<you>/config/grid); a picture already there is moved to
-# grid/sub-lab-old/ first, nothing is deleted.
+# grid/sub-lab-old/ first, nothing is deleted. A slot with NO picture in Artwork is cleared the same way (Steam's own look).
 
 if [ ! -t 1 ] && [ -z "$SUBLAB_ART_TERM" ] && command -v konsole >/dev/null 2>&1; then
     SUBLAB_ART_TERM=1 exec konsole --hold -e bash "$0" "$@"           # (double-clicked: show the report in a window)
@@ -88,16 +88,21 @@ for cfg, name, appid in found:
     say("  pictures Steam had for it: " + (", ".join(had) if had else "none"))
     for slot, suf in SLOTS:
         src = pics.get(slot)
-        if not src: continue
         stem = "%d%s" % (appid, suf)
-        for old in glob.glob(os.path.join(grid, stem + ".*")):   # (one picture per slot: an older PNG / JPG would win)
+        olds = glob.glob(os.path.join(grid, stem + ".*"))
+        for old in olds:   # (one picture per slot: an older PNG / JPG would win; no file of yours = Steam's own look again)
             keep = os.path.join(grid, "sub-lab-old"); os.makedirs(keep, exist_ok=True)
-            shutil.move(old, os.path.join(keep, os.path.basename(old)))
+            b, e = os.path.splitext(os.path.basename(old)); dst = os.path.join(keep, b + e); n = 2
+            while os.path.exists(dst): dst = os.path.join(keep, "%s (%d)%s" % (b, n, e)); n += 1
+            shutil.move(old, dst)
+        if not src:
+            if olds: say("  %-5s  cleared (no %s picture in your folder; the old one is in grid/sub-lab-old)" % (slot, slot))
+            continue
         ext = ".jpg" if src.lower().endswith((".jpg", ".jpeg")) else ".png"
         shutil.copyfile(src, os.path.join(grid, stem + ext)); done += 1
         say("  %-5s  <- %s" % (slot, os.path.basename(src)))
 say("\nDone: %d picture%s copied." % (done, "" if done == 1 else "s"))
 say("Now double-click 'Return to Gaming Mode'. If the old picture still shows, restart the Deck once.")
 missing = [s for s, _ in SLOTS if s not in pics]
-if missing: say("(Not given, left as they were: " + ", ".join(missing) + ")")
+if missing: say("(No picture for: " + ", ".join(missing) + " - Steam shows its own there)")
 PY
