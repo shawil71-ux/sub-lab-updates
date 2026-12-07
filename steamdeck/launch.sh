@@ -3,7 +3,7 @@
 # Your SUB-LAB folders (Projects, Samples, Presets ...) live on the Deck's own storage, in SUB-LAB-data in your Home.
 # A microSD card is extra space: it shows up inside SUB-LAB as a folder called "SD Card".
 cd "$(dirname "$0")" || exit 1
-chmod +x ./sub-lab ./fetch ./fetch-update ./update.sh 2>/dev/null
+chmod +x ./sub-lab ./fetch ./fetch-update ./update.sh ./set-artwork.sh 2>/dev/null
 
 # 1. card-path.txt next to this file wins (one line: the folder that holds Projects, Samples ...)
 DATA=""

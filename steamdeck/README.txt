@@ -68,6 +68,17 @@ drawn for the Deck's wide 1280 x 800 screen (track list on the left, new look on
    Yellow folder > Update SUB-LAB, as on the Brick (needs Wi-Fi). The Deck gets its own updates.
 
 
+6. Your own pictures for SUB-LAB in Steam (library tile, banner, logo, icon)
+   1. Make a folder called Artwork in SUB-LAB-data and put the pictures in it, PNG or JPG, named:
+        tile  (tall library tile, 600 x 900)      wide  (wide banner, 920 x 430)
+        hero  (big picture on SUB-LAB's page, 1920 x 620)
+        logo  (the title over it, a PNG with a see-through background)     icon  (256 x 256)
+      You don't need all five - only the ones you give are changed.
+   2. In Desktop Mode, open the SUB-LAB folder and double-click set-artwork.sh (if Dolphin asks, choose Execute / Run).
+      A window lists what it copied.
+   3. Double-click "Return to Gaming Mode". Still the old picture? Restart the Deck once.
+
+
 If something's wrong
    sub-lab.log (in the SUB-LAB folder) says what happened. Yellow folder > "Send crash log" works too.
    controls.txt (made on the first run) lets you change which button does what.

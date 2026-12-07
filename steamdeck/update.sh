@@ -49,7 +49,7 @@ for f in update/*; do
   case "$n" in manifest.txt|files.txt|progress.txt) continue ;; esac
   mv -f "$f" "./$n" || { echo "fail could not replace $n" > "$R"; exit 1; }
 done
-chmod +x ./sub-lab ./fetch ./fetch-update ./launch.sh ./update.sh 2>/dev/null
+chmod +x ./sub-lab ./fetch ./fetch-update ./launch.sh ./update.sh ./set-artwork.sh 2>/dev/null
 echo "$NEW" > version.txt
 sync
 echo "ok $NEW" > "$R"
