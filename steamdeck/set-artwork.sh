@@ -6,7 +6,8 @@
 #   logo   = the title over the hero (transparent PNG, 16:9)     icon = the small square icon (256 x 256)
 # Then double-click this file in Desktop Mode (or run it in a terminal). Return to Gaming Mode to see them.
 # It only copies into Steam's own artwork folder (userdata/<you>/config/grid); a picture already there is moved to
-# grid/sub-lab-old/ first, nothing is deleted. A slot with NO picture in Artwork is cleared the same way (Steam's own look).
+# grid/sub-lab-old/ first, nothing is deleted. A slot with NO picture in Artwork is cleared the same way (Steam's own look);
+# no logo = an invisible logo, so Steam doesn't print the name over the hero.
 
 if [ ! -t 1 ] && [ -z "$SUBLAB_ART_TERM" ] && command -v konsole >/dev/null 2>&1; then
     SUBLAB_ART_TERM=1 exec konsole --hold -e bash "$0" "$@"           # (double-clicked: show the report in a window)
@@ -95,6 +96,15 @@ for cfg, name, appid in found:
             b, e = os.path.splitext(os.path.basename(old)); dst = os.path.join(keep, b + e); n = 2
             while os.path.exists(dst): dst = os.path.join(keep, "%s (%d)%s" % (b, n, e)); n += 1
             shutil.move(old, dst)
+        if not src and slot == "logo":   # (an empty logo slot makes Steam print the name over the hero: put a see-through one there)
+            import zlib
+            w, h = 64, 36
+            def chunk(t, d): return struct.pack(">I", len(d)) + t + d + struct.pack(">I", zlib.crc32(t + d) & 0xffffffff)
+            png = b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 6, 0, 0, 0)) + \
+                  chunk(b"IDAT", zlib.compress(b"".join(b"\0" + b"\0" * (w * 4) for _ in range(h)))) + chunk(b"IEND", b"")
+            open(os.path.join(grid, stem + ".png"), "wb").write(png); done += 1
+            say("  logo   <- (invisible: no logo picture in your folder, so Steam shows no name over the hero)")
+            continue
         if not src:
             if olds: say("  %-5s  cleared (no %s picture in your folder; the old one is in grid/sub-lab-old)" % (slot, slot))
             continue
@@ -103,6 +113,6 @@ for cfg, name, appid in found:
         say("  %-5s  <- %s" % (slot, os.path.basename(src)))
 say("\nDone: %d picture%s copied." % (done, "" if done == 1 else "s"))
 say("Now double-click 'Return to Gaming Mode'. If the old picture still shows, restart the Deck once.")
-missing = [s for s, _ in SLOTS if s not in pics]
+missing = [s for s, _ in SLOTS if s not in pics and s != "logo"]
 if missing: say("(No picture for: " + ", ".join(missing) + " - Steam shows its own there)")
 PY
