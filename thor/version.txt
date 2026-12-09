@@ -1,3 +1,3 @@
-version v1.19.4
-size 14056252
-sha256 7ec1ed45f397fe35a4ae6e1c421f422d24aba0fd99e2fd5f285ee4b64f9ecba3
+version v1.19.5
+size 14058000
+sha256 5d0ed7b377cb9c0be3ea9ec5c08b524c2ba2d450b9cd26bdcf2c92863c396fcf
