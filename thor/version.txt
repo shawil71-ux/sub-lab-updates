@@ -1,3 +1,3 @@
-version v1.25.14
-size 18729384
-sha256 f5be3d8c99c55f699768a61e6003343a11ab4dc6c06cabacce3088671f5fa077
+version v1.25.15
+size 18729464
+sha256 5bdf1aab7b3e0b27b0c3ffcdffefa51ef8d9e1fdfed2663177188ae20a9adbda
